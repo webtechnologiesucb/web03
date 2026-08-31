@@ -37,7 +37,33 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('ballet_theme', theme);
   }
 
-  // 2. ACTUALIZACIÓN EN VIVO DEL INPUT RANGE (FLEXIBILIDAD)
+  // 2. MENÚ RESPONSIVE PARA DISPOSITIVOS MÓVILES
+  const header = document.querySelector('header[role="banner"]');
+  const nav = document.querySelector('nav[aria-label="Navegación principal del sitio"]');
+
+  if (header && nav) {
+    let navToggleButton = header.querySelector('.nav-toggle');
+
+    if (!navToggleButton) {
+      navToggleButton = document.createElement('button');
+      navToggleButton.type = 'button';
+      navToggleButton.className = 'nav-toggle';
+      navToggleButton.setAttribute('aria-expanded', 'false');
+      navToggleButton.setAttribute('aria-controls', 'main-navigation');
+      navToggleButton.setAttribute('aria-label', 'Abrir menú de navegación');
+      navToggleButton.innerHTML = '<span></span><span></span><span></span>';
+      nav.setAttribute('id', 'main-navigation');
+      header.insertBefore(navToggleButton, nav);
+    }
+
+    navToggleButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      navToggleButton.setAttribute('aria-expanded', String(isOpen));
+      navToggleButton.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    });
+  }
+
+  // 3. ACTUALIZACIÓN EN VIVO DEL INPUT RANGE (FLEXIBILIDAD)
   const rangeInput = document.getElementById('flexibilidad');
   const rangeLabel = document.getElementById('flexibilidad-label');
 
@@ -61,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateRangeOutput(); // Ejecución inicial
   }
 
-  // 3. MANEJO NATIVO DE DIÁLOGO (<dialog>)
+  // 4. MANEJO NATIVO DE DIÁLOGO (<dialog>)
   const dialogModal = document.querySelector('dialog');
   if (dialogModal) {
     // Cerrar si hace clic fuera del contenido principal del modal

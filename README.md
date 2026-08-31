@@ -92,4 +92,20 @@ Para visualizar el portal en local:
 
 1. Clonar o descargar este repositorio en su equipo.
 2. Abrir cualquier archivo `.html` (por ejemplo, `index.html`) directamente en cualquier navegador moderno (Chrome, Edge, Firefox, Safari).
-3. Alternativamente, sirva el directorio mediante un servidor HTTP local (como Live Server en VS Code o `python -m http.server`).
+3. Para revisar el comportamiento del menú responsive con mejor fidelidad, se recomienda servir el proyecto con un servidor local:
+   ```bash
+   python -m http.server 8000
+   ```
+   Luego abre `http://localhost:8000` en tu navegador.
+4. Alternativamente, puedes usar Live Server en VS Code.
+
+---
+
+## 📱 Menú Responsive y Navegación Móvil
+
+La navegación principal del sitio fue ajustada para dispositivos móviles con un comportamiento más moderno y accesible:
+
+- Se mantiene una estructura limpia en pantallas grandes.
+- En resoluciones medianas y pequeñas aparece un botón de menú desplegable.
+- El listado de enlaces se oculta o muestra según el estado del botón, conservando la semántica del `nav` y el marcado de la página activa.
+- La experiencia se mantiene consistente en todas las páginas del portal del Ballet UCB.
